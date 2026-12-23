@@ -26,7 +26,7 @@ El objetivo es defender la base terrestre destruyendo a todo el ejército invaso
 | Acción con el ratón | Efecto |
 | :--- | :--- |
 | Mover el cursor horizontalmente | Desplazar el destructor |
-| Clic izquierdo | Disparar |
+| Clic izquierdo o clic derecho | Disparar |
 
 ---
 
