@@ -33,6 +33,7 @@ El objetivo es defender la base terrestre destruyendo a todo el ejército invaso
 ## 🚀 Puesta en marcha
 
 ### Requisitos previos
+
 - [Node.js](https://nodejs.org/) y `npm` instalados (solo necesarios si vas a modificar y recompilar el código TypeScript).
 - Un navegador web moderno.
 
@@ -40,44 +41,46 @@ El objetivo es defender la base terrestre destruyendo a todo el ejército invaso
 
 1. **Clona el repositorio:**
    ```bash
-   git clone https://github.com/27jcvc/SpaceInvaders.git
+   git clone [https://github.com/27jcvc/SpaceInvaders.git](https://github.com/27jcvc/SpaceInvaders.git)
    cd SpaceInvaders
+   ```
 
-2.  **Instala las dependencias:**
+2. **Instala las dependencias:**
    ```bash
    npm install
    ```
-3. **Compila TypeScript a JavaScript (si editas archivos en src/):**
+
+3. **Compila TypeScript a JavaScript** (si editas archivos en `src/`):
    ```bash
-    npx tsc -p src/tsconfig.json
+   npx tsc -p src/tsconfig.json
    ```
 
-    Lanza el juego:
-    Abre dist/SpaceInvaders.html en tu navegador (recomendado usar Live Server en VS Code para evitar restricciones de carga local).
+4. **Lanza el juego:**  
+   Abre `dist/SpaceInvaders.html` en tu navegador (recomendado usar **Live Server** en VS Code para evitar restricciones de carga local).
+
+---
 
 ## 🗂️ Arquitectura del proyecto
 
-El código fuente está modularizado en src/ y se compila con source maps hacia dist/js/:
+El código fuente está modularizado en `src/` y se compila con *source maps* hacia `dist/js/`:
 
-    src/SpaceInvaders.ts — Bucle principal del juego, gestión de eventos de teclado/ratón y coordinación entre entidades.
+- **`src/SpaceInvaders.ts`** — Bucle principal del juego, gestión de eventos de teclado/ratón y coordinación entre entidades.
+- **`src/Destructor.ts`** — Nave del jugador: movimiento, límites de pantalla y disparos.
+- **`src/Exercit.ts`** — Formación, patrón de avance y comportamiento del ejército invasor.
+- **`src/utils.ts`** — Funciones auxiliares compartidas.
+- **`src/global.d.ts`** — Declaraciones de tipos globales de TypeScript.
+- **`src/tsconfig.json`** — Configuración del compilador (`tsc`).
+- **`dist/SpaceInvaders.html`** y **`dist/css/`** — Interfaz y estilos del juego.
+- **`instruccions.md`** — Enunciado y especificaciones originales del proyecto.
 
-    src/Destructor.ts — Nave del jugador: movimiento, límites de pantalla y disparos.
-
-    src/Exercit.ts — Formación, patrón de avance y comportamiento del ejército invasor.
-
-    src/utils.ts — Funciones auxiliares compartidas.
-
-    src/global.d.ts — Declaraciones de tipos globales de TypeScript.
-
-    src/tsconfig.json — Configuración del compilador (tsc).
-
-    dist/SpaceInvaders.html y dist/css/ — Interfaz y estilos del juego.
-
-    instruccions.md — Enunciado y especificaciones originales del proyecto.
+---
 
 ## 🛠️ Desarrollo
 
-El repositorio incluye configuración lista para Visual Studio Code (.vscode/), por lo que puedes compilar y depurar directamente usando los source maps generados en dist/js/*.js.map.
-👤 Autor
+El repositorio incluye configuración lista para **Visual Studio Code** (`.vscode/`), por lo que puedes compilar y depurar directamente usando los *source maps* generados en `dist/js/*.js.map`.
 
-Desarrollado por 27jcvc.
+---
+
+## 👤 Autor
+
+Desarrollado por **[27jcvc](https://github.com/27jcvc)**.
