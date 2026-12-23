@@ -41,7 +41,7 @@ El objetivo es defender la base terrestre destruyendo a todo el ejército invaso
 
 1. **Clona el repositorio:**
    ```bash
-   git clone [https://github.com/27jcvc/SpaceInvaders.git](https://github.com/27jcvc/SpaceInvaders.git)
+   git clone https://github.com/27jcvc/SpaceInvaders.git
    cd SpaceInvaders
    ```
 
