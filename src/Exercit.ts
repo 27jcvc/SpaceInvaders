@@ -31,17 +31,12 @@ export class Exercit {
 				}
 			}
 		}
-
-		// Nose si hara falta comprovar el area de juego de los aliens
-		// [this.xPos, this.yPos] = comprovarAreaJoc(this.xPos, this.yPos);
 	}
 
 	// TODO: ir haciendo que vaya siendo mas rapido el movimiento del ejercito dependiendo del tiempo de juego.
 	mouExercit(): void {
 		const animate = (): void => {
 			this.xPos += (10 * this.direccion);
-			// requestAnimationFrame(animate);
-			
 
 			if (this.xPos >= 150) {
 				this.direccion = -1;
@@ -53,6 +48,51 @@ export class Exercit {
 				"transform",
 				`translate(${this.xPos} ${this.yPos})`
 			);
+		};
+
+		requestAnimationFrame(animate);
+	}
+
+	comprovarImpacte(): void {
+		const animate = (): void => {
+			const disparo = document.getElementById('disparo');
+
+			if (disparo instanceof SVGGraphicsElement) {
+				const dPosX = disparo.getCTM()?.e;
+				const dPosY = disparo.getCTM()?.f;
+
+				if (dPosX != null && dPosY != null) {
+					for (let i = 0; i < FILES; i++) {
+						for (let j = 0; j < COLUMNES; j++) {
+							const alien = document.getElementById(`a${i}${j}`);
+
+							if (!(alien instanceof SVGGraphicsElement)) {
+								continue;
+							}
+
+							const aPosX = alien.getCTM()?.e;
+							const aPosY = alien.getCTM()?.f;
+							// https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/getCTM
+
+							// Distancia aproximada para el impacto.
+							const DISTANCIA_X = 30;
+							const DISTANCIA_Y = 30;
+
+							if (
+								aPosX != null &&
+								aPosY != null &&
+								Math.abs(aPosX - dPosX) < DISTANCIA_X &&
+								Math.abs(aPosY - dPosY) < DISTANCIA_Y
+							) {
+								alien.remove();
+								disparo.remove();
+							}
+						}
+					}
+				}
+			}
+
+			requestAnimationFrame(animate);
 		};
 
 		requestAnimationFrame(animate);

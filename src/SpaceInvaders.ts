@@ -13,9 +13,6 @@ export const ALIENS = FILES * COLUMNES; // Nombre total d'aliens
 export const WIDTH = 640; // Amplada de l'àrea de joc
 export const HEIGHT = 480; // Alçada de l'àrea de joc
 
-
-
-
 function init(): void {
 	// Crear la nau i l'exèrcit dels aliens
 	const destructor = new Destructor;
@@ -24,6 +21,7 @@ function init(): void {
 	// void exercit;
 	move(destructor);
 	atac(destructor);
+	exercit.comprovarImpacte();
 
 	// document.addEventListener('mousemove', (movement) => alert(movement.clientX));
 	setInterval(() => exercit.mouExercit(), 128);

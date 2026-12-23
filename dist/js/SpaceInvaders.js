@@ -11,6 +11,7 @@ function init() {
     const exercit = new Exercit;
     move(destructor);
     atac(destructor);
+    exercit.comprovarImpacte();
     setInterval(() => exercit.mouExercit(), 128);
 }
 init();

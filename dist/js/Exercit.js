@@ -34,5 +34,37 @@ export class Exercit {
         };
         requestAnimationFrame(animate);
     }
+    comprovarImpacte() {
+        const animate = () => {
+            const disparo = document.getElementById('disparo');
+            if (disparo instanceof SVGGraphicsElement) {
+                const dPosX = disparo.getCTM()?.e;
+                const dPosY = disparo.getCTM()?.f;
+                if (dPosX != null && dPosY != null) {
+                    for (let i = 0; i < FILES; i++) {
+                        for (let j = 0; j < COLUMNES; j++) {
+                            const alien = document.getElementById(`a${i}${j}`);
+                            if (!(alien instanceof SVGGraphicsElement)) {
+                                continue;
+                            }
+                            const aPosX = alien.getCTM()?.e;
+                            const aPosY = alien.getCTM()?.f;
+                            const DISTANCIA_X = 30;
+                            const DISTANCIA_Y = 30;
+                            if (aPosX != null &&
+                                aPosY != null &&
+                                Math.abs(aPosX - dPosX) < DISTANCIA_X &&
+                                Math.abs(aPosY - dPosY) < DISTANCIA_Y) {
+                                alien.remove();
+                                disparo.remove();
+                            }
+                        }
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+    }
 }
 //# sourceMappingURL=Exercit.js.map

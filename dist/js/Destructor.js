@@ -16,29 +16,24 @@ export class Destructor {
                     case 'ArrowLeft':
                     case 'A':
                     case 'a':
-                        this.xPos -= 8;
+                        this.xPos -= 1;
                         break;
                     case 'ArrowRight':
                     case 'D':
                     case 'd':
-                        this.xPos += 8;
+                        this.xPos += 1;
                         break;
                 }
             }
             else if (typeof movement === "number")
                 this.xPos = movement;
-            [this.xPos, this.yPos] = comprovarAreaJoc(this.xPos, this.yPos);
-            this.nau?.setAttribute("transform", `translate(${this.xPos} ${this.yPos})`);
+            this.update();
         };
         requestAnimationFrame(animate);
     }
-    moveMouse(movement) {
-        const animate = () => {
-            this.xPos = movement;
-            [this.xPos, this.yPos] = comprovarAreaJoc(this.xPos, this.yPos);
-            this.nau?.setAttribute("transform", `translate(${this.xPos} ${this.yPos})`);
-        };
-        requestAnimationFrame(animate);
+    update() {
+        [this.xPos, this.yPos] = comprovarAreaJoc(this.xPos, this.yPos);
+        this.nau?.setAttribute("transform", `translate(${this.xPos} ${this.yPos})`);
     }
     atac(movement) {
         const keysPermetes = [' ', 'Enter'];

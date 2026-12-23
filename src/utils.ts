@@ -19,7 +19,7 @@ export function comprovarAreaJoc(xPos: number, yPos: number): [number, number] {
 export function move(destructor: Destructor): void {
 	document.addEventListener('mousemove', (movement) => destructor.move(movement.clientX));
 	document.addEventListener('keydown', (movement) => destructor.move(movement.key));
-	// document.addEventListener('keyup', (movement) =>  destructor.move(movement.key));	
+	// document.addEventListener('keyup', (movement) =>  destructor.move(movement.key));
 }
 
 export function atac(destructor: Destructor): void {
