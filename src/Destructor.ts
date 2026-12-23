@@ -4,6 +4,7 @@ export class Destructor {
 	xPos: number;
 	yPos: number;
 	nau: HTMLElement | SVGElement | null;
+	frame : number | undefined;
 
 	constructor() {
 		// Inicialitzar valors
@@ -18,34 +19,45 @@ export class Destructor {
 
 
 	// TODO: Cuando pulsas ambas teclas se mueve mas rapido de lo normal.
-	move(movement: string | number): void {
-		const animate = (): void => {
+	// TODO: Falta mejorar la movilidad del jugador con las teclas, cuando vas de izquierda a derecha a veces se congela y queda parado
+	move(movement: string | number, pressed = true): void {
 
-			if (typeof movement === "string") {
-				switch (movement) {
-					case 'ArrowLeft':
-					case 'A':
-					case 'a':
-						this.xPos -= 1;
-						// requestAnimationFrame(animate);
-						break;
-					case 'ArrowRight':
-					case 'D':
-					case 'd':
-						this.xPos += 1;
-						break;
-				}
-			} else if(typeof movement === "number") this.xPos = movement;
+		if (typeof movement === "number") {
+			this.xPos = movement;
+			this.update();
+			return;
+		}
+
+		const keysLeft = ["ArrowLeft", "A", "a"];
+		const keysRight = ["ArrowRight", "D", "d"];
+
+		if (!pressed) {
+			if (this.frame !== undefined) {
+				cancelAnimationFrame(this.frame);
+				this.frame = undefined;
+			}
+			return;
+		}
+
+		if (this.frame !== undefined) return;
+
+		const animate = (): void => {
+			const left = keysLeft.includes(movement);
+			const right = keysRight.includes(movement);
+
+			if (left) this.xPos--;
+			if (right) this.xPos++;
 
 			this.update();
-		};
+			this.frame = pressed
+            ? requestAnimationFrame(animate)
+            : undefined;
+		}
 
-		requestAnimationFrame(animate);
-
-		
+		this.frame = requestAnimationFrame(animate);
 	}
 
-	private update(): void {
+	update(): void {
 		[this.xPos, this.yPos] = comprovarAreaJoc(this.xPos, this.yPos);
 		this.nau?.setAttribute(
 			"transform",
@@ -53,19 +65,37 @@ export class Destructor {
 		);
 	}
 
-
-	// TODO: La nau només pot disparar un míssil cada vegada (fins que el míssil no toqui un alien o surti de pantalla, no pot tornar a disparar).
-	atac(movement: string): void {
+	atac(movement: string | number): void {
 		const keysPermetes = [' ', 'Enter'];
-		if (!keysPermetes.includes(movement)) return;
+		const clicksPermetes = [0, 2];
+		if (typeof movement === 'string' && !keysPermetes.includes(movement)) return;
+		if (typeof movement === 'number' && !clicksPermetes.includes(movement)) return;
+		
+		if(this.disparoExists()) return;
 
+		const disparo = this.crearDisparo();
+		let yPos = this.yPos;
+		let xPos = this.xPos;
 
-		// TODO: Crear una funcion para crear el disparo en el DOM
+		const animate = (): void => {
+
+			yPos -= 8;
+			disparo!.setAttribute("transform", `translate(${xPos} ${yPos})`);
+
+			if (yPos > 0) {
+				requestAnimationFrame(animate);
+			} else {
+				disparo!.remove();
+			}
+		};
+
+		requestAnimationFrame(animate);
+	}
+	crearDisparo() {
 		const joc = document.getElementById('joc');
 		if (!joc) return;
-
 		const disparo = document.createElementNS("http://www.w3.org/2000/svg", "path");
-
+	
 		disparo.id = "disparo";
 		disparo.setAttribute("d", "M-2.5 8 V-2 C-2.5 -5.5 -1.3 -8.5 0 -10 C1.3 -8.5 2.5 -5.5 2.5 -2 V8 Z");
 		disparo.setAttribute("stroke", "#3c00ff");
@@ -73,20 +103,11 @@ export class Destructor {
 		disparo.setAttribute("fill", "none");
 		joc.appendChild(disparo);
 
-		let yPos = this.yPos;
+		return disparo;
+	}
 
-		const animate = (): void => {
-			yPos -= 8;
-			disparo.setAttribute("transform", `translate(${this.xPos} ${yPos})`);
-
-			if (yPos > 0) {
-				requestAnimationFrame(animate);
-			} else {
-				disparo.remove();
-			}
-		};
-
-		requestAnimationFrame(animate);
+	disparoExists(){
+		return document.getElementById('disparo') !== null;
 	}
 
 }

@@ -3,33 +3,43 @@ export class Destructor {
     xPos;
     yPos;
     nau;
+    frame;
     constructor() {
         this.xPos = 320;
         this.yPos = 460;
         this.nau = document.getElementById("nau");
         this.nau?.setAttribute("transform", `translate(${this.xPos} ${this.yPos})`);
     }
-    move(movement) {
-        const animate = () => {
-            if (typeof movement === "string") {
-                switch (movement) {
-                    case 'ArrowLeft':
-                    case 'A':
-                    case 'a':
-                        this.xPos -= 1;
-                        break;
-                    case 'ArrowRight':
-                    case 'D':
-                    case 'd':
-                        this.xPos += 1;
-                        break;
-                }
-            }
-            else if (typeof movement === "number")
-                this.xPos = movement;
+    move(movement, pressed = true) {
+        if (typeof movement === "number") {
+            this.xPos = movement;
             this.update();
+            return;
+        }
+        const keysLeft = ["ArrowLeft", "A", "a"];
+        const keysRight = ["ArrowRight", "D", "d"];
+        if (!pressed) {
+            if (this.frame !== undefined) {
+                cancelAnimationFrame(this.frame);
+                this.frame = undefined;
+            }
+            return;
+        }
+        if (this.frame !== undefined)
+            return;
+        const animate = () => {
+            const left = keysLeft.includes(movement);
+            const right = keysRight.includes(movement);
+            if (left)
+                this.xPos--;
+            if (right)
+                this.xPos++;
+            this.update();
+            this.frame = pressed
+                ? requestAnimationFrame(animate)
+                : undefined;
         };
-        requestAnimationFrame(animate);
+        this.frame = requestAnimationFrame(animate);
     }
     update() {
         [this.xPos, this.yPos] = comprovarAreaJoc(this.xPos, this.yPos);
@@ -37,8 +47,29 @@ export class Destructor {
     }
     atac(movement) {
         const keysPermetes = [' ', 'Enter'];
-        if (!keysPermetes.includes(movement))
+        const clicksPermetes = [0, 2];
+        if (typeof movement === 'string' && !keysPermetes.includes(movement))
             return;
+        if (typeof movement === 'number' && !clicksPermetes.includes(movement))
+            return;
+        if (this.disparoExists())
+            return;
+        const disparo = this.crearDisparo();
+        let yPos = this.yPos;
+        let xPos = this.xPos;
+        const animate = () => {
+            yPos -= 8;
+            disparo.setAttribute("transform", `translate(${xPos} ${yPos})`);
+            if (yPos > 0) {
+                requestAnimationFrame(animate);
+            }
+            else {
+                disparo.remove();
+            }
+        };
+        requestAnimationFrame(animate);
+    }
+    crearDisparo() {
         const joc = document.getElementById('joc');
         if (!joc)
             return;
@@ -49,18 +80,10 @@ export class Destructor {
         disparo.setAttribute("stroke-width", "2");
         disparo.setAttribute("fill", "none");
         joc.appendChild(disparo);
-        let yPos = this.yPos;
-        const animate = () => {
-            yPos -= 8;
-            disparo.setAttribute("transform", `translate(${this.xPos} ${yPos})`);
-            if (yPos > 0) {
-                requestAnimationFrame(animate);
-            }
-            else {
-                disparo.remove();
-            }
-        };
-        requestAnimationFrame(animate);
+        return disparo;
+    }
+    disparoExists() {
+        return document.getElementById('disparo') !== null;
     }
 }
 //# sourceMappingURL=Destructor.js.map
